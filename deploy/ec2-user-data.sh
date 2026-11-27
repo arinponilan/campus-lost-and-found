@@ -4,7 +4,7 @@
 # Log proses ini bisa dicek di instance: sudo cat /var/log/cloud-init-output.log
 set -euxo pipefail
 
-REPO_URL="https://github.com/arinponilan/campus-lost-and-found.git"
+REPO_URL="https://github.com/shakiraBilqis/campus-lost-and-found.git"
 APP_DIR="/opt/campus-lost-and-found"
 
 dnf install -y git python3 python3-pip
