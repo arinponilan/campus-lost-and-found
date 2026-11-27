@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><ellipse cx="160" cy="180" rx="110" ry="8" fill="#000" opacity=".08"/><g transform="rotate(-6 160 104)">
+<rect x="60" y="40" width="200" height="128" rx="12" fill="#fff" stroke="#e5e0da" stroke-width="2"/>
+<path d="M60 52a12 12 0 0 1 12-12h176a12 12 0 0 1 12 12v20H60z" fill="#c8102e"/>
+<circle cx="78" cy="56" r="7" fill="#fff" opacity=".9"/>
+<text x="92" y="60" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#fff" letter-spacing=".5">KARTU TANDA MAHASISWA</text>
+<rect x="74" y="84" width="52" height="66" rx="6" fill="#f1ece6"/>
+<circle cx="100" cy="106" r="12" fill="#c9bfb4"/>
+<path d="M80 150c2-17 12-23 20-23s18 6 20 23z" fill="#c9bfb4"/>
+<rect x="140" y="86" width="90" height="9" rx="4.5" fill="#3f3a36"/>
+<rect x="140" y="102" width="66" height="7" rx="3.5" fill="#d6cfc7"/>
+<rect x="140" y="115" width="80" height="7" rx="3.5" fill="#d6cfc7"/>
+<rect x="140" y="130" width="2" height="18" fill="#3f3a36"/><rect x="143.5" y="130" width="2" height="18" fill="#3f3a36"/><rect x="148.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="151.0" y="130" width="3" height="18" fill="#3f3a36"/><rect x="155.5" y="130" width="2" height="18" fill="#3f3a36"/><rect x="160.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="164.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="167.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="170.5" y="130" width="2" height="18" fill="#3f3a36"/><rect x="174.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="177.0" y="130" width="3" height="18" fill="#3f3a36"/><rect x="182.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="186.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="189.0" y="130" width="3" height="18" fill="#3f3a36"/><rect x="194.5" y="130" width="3" height="18" fill="#3f3a36"/><rect x="199.0" y="130" width="3" height="18" fill="#3f3a36"/><rect x="204.5" y="130" width="2" height="18" fill="#3f3a36"/><rect x="208.0" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="211.0" y="130" width="3" height="18" fill="#3f3a36"/><rect x="215.5" y="130" width="2" height="18" fill="#3f3a36"/><rect x="219.5" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="223.5" y="130" width="1.5" height="18" fill="#3f3a36"/><rect x="227.5" y="130" width="2" height="18" fill="#3f3a36"/></g></svg>
