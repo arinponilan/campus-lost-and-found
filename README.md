@@ -95,22 +95,44 @@ PORT=5001 python backend/app.py
 | POST | /api/claims/&lt;id&gt;/verify | Admin setujui/tolak (disetujui → barang "dikembalikan") | Klaim, Barang, User |
 | GET | /api/categories | Daftar kategori | – |
 
-## Deploy ke AWS EC2 (ringkas)
+## Deploy ke AWS EC2
 
-1. **Launch instance** di EC2: Amazon Linux 2023 atau Ubuntu, tipe `t2.micro`/`t3.micro` (free tier), buat key pair.
-2. **Security group:** buka inbound port `22` (SSH, dari IP kamu) dan `5000` (Custom TCP, 0.0.0.0/0).
-3. Upload proyek dan jalankan:
-   ```bash
-   scp -i key.pem -r campus-lost-and-found ec2-user@<PUBLIC_IP>:~
-   ssh -i key.pem ec2-user@<PUBLIC_IP>
-   cd campus-lost-and-found
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -r backend/requirements.txt
-   nohup python backend/app.py > app.log 2>&1 &
-   ```
-   (di Ubuntu user-nya `ubuntu`, dan mungkin perlu `sudo apt install python3-venv` dulu)
-4. Buka `http://<PUBLIC_IP>:5000`.
+Aplikasi dipasang di satu instance EC2 (free tier). Saat instance pertama menyala, script
+[`deploy/ec2-user-data.sh`](deploy/ec2-user-data.sh) otomatis mengambil kode dari GitHub,
+memasang dependensi, dan menjalankan aplikasi dengan **Gunicorn** sebagai service `systemd` di **port 80**.
 
-Kalau frontend dan backend di-deploy terpisah (misalnya frontend di S3 static website), ubah `API_BASE` di `frontend/js/config.js` menjadi alamat backend.
+### Langkah di AWS Console
 
-> Catatan: karena data disimpan di memori, setiap instance punya datanya sendiri. Saat nanti memakai beberapa instance di belakang load balancer, data antar-instance tidak tersinkron — ini wajar sesuai ketentuan "tanpa database".
+1. Login ke AWS Console, pilih region (mis. **Asia Pacific (Singapore) ap-southeast-1**).
+2. **EC2 → Launch instance**
+   - **Name:** `campus-lost-and-found`
+   - **AMI:** Amazon Linux 2023 (Free tier eligible)
+   - **Instance type:** `t2.micro` / `t3.micro` (Free tier eligible)
+   - **Key pair:** *Create new key pair* → simpan file `.pem` (untuk SSH)
+   - **Network settings → Edit:** buat security group baru `campus-lf-sg` dengan inbound rule:
+     - `SSH` port 22 — source **My IP**
+     - `HTTP` port 80 — source **Anywhere (0.0.0.0/0)**
+   - **Advanced details → User data:** tempel seluruh isi `deploy/ec2-user-data.sh`
+3. **Launch instance**, tunggu status **Running** dan *Status check 2/2*, lalu tunggu ±2–3 menit lagi
+   sampai script selesai.
+4. Buka `http://<Public IPv4 address>` di browser (pakai **http**, bukan https).
+
+### Mengecek & memperbarui
+
+```bash
+chmod 400 key.pem
+ssh -i key.pem ec2-user@<PUBLIC_IP>
+sudo systemctl status campus-lf          # status aplikasi
+sudo journalctl -u campus-lf -f          # log aplikasi
+sudo cat /var/log/cloud-init-output.log  # log proses instalasi user data
+sudo bash /opt/campus-lost-and-found/deploy/update.sh   # ambil kode terbaru dari GitHub
+```
+
+Supaya IP publik tidak berubah saat instance di-stop/start, pasang **Elastic IP**
+(EC2 → Elastic IPs → Allocate → Associate ke instance).
+
+> **Catatan**
+> - Data disimpan di memori (tanpa database), jadi data kembali ke awal setiap service restart.
+>   Karena itu Gunicorn sengaja memakai **1 worker**.
+> - Di EC2 aplikasi berjalan di **mode demo** (login dengan email kampus). Login Google butuh HTTPS + domain.
+> - Matikan (**Stop**) instance saat tidak dipakai agar kuota free tier tidak habis.
